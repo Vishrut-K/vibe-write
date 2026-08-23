@@ -114,3 +114,9 @@ Before Merging / Opening PR:
 - Run `npm run lint` and `npx tsc --noEmit`.
 - Verify no secrets or `.env` files are present.
 - Verify memory (`.ai/`) and disclosure log (`docs/disclosure-log.md`) are updated.
+
+## 11. Impeccable Design Directives (Non-AI-Slop Standard)
+- Eliminate generic "AI-slop" styling (uncalibrated purple-cyan gradients, dry robotic jargon, misaligned padding).
+- Use clean font stacks, subtle ambient glows (`shadow-[0_0_20px_rgba(249,115,22,0.15)]`), crisp glass cards (`border-slate-800`), and human product copywriting ("Fact-Checker", "Memory Vault", "Daily Publisher").
+- Ensure all interactive elements carry smooth hover feedback, custom scrollbars, and pixel-perfect responsive layouts.
+

@@ -29,10 +29,10 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
    - Log meaningful AI tasks/prompts in `docs/disclosure-log.md`.
 6. **Repository Rules:**
    - See `.agents/rules/hackathon-development.md` for complete operating rules and constraints.
-7. **Impeccable Design System Directives:**
-   - **No AI-Slop**: Avoid generic rainbow gradients, dry robotic jargon, and uncalibrated spacing.
-   - **Component Primitives**: Use `shadcn/ui` components (`components/ui/card.tsx`, `components/ui/badge.tsx`, `components/ui/button.tsx`) as base visual building blocks.
-   - **Typography & Hierarchy**: Use clean Inter/Outfit typography, crisp status pills, and human-crafted copywriting.
-   - **Single Accent Color System**: Use Slate neutrals with purposeful single accent colors (Orange for Signal Radar, Emerald for RAG Grounding, Sky for Twitter, Blue for LinkedIn).
+7. **Impeccable Design System Directives (Non-AI-Slop UI):**
+   - **Typography & Hierarchy**: Use clean font stacks, strict sizing (`text-xs`, `text-sm`), font-mono section labels with uppercase tracking.
+   - **Color Palette & Glassmorphism**: Slate/Zinc dark mode (`bg-slate-950`), subtle crisp borders (`border-slate-800`), ambient glow accents.
+   - **Anti-Pattern Guardrails**: Strictly forbidden to use generic neon purple/cyan gradients, fake placeholder data, or dry robotic jargon.
+   - **Human Copywriting**: Use natural, crisp, human product copy ("Fact-Checker", "Memory Vault", "Daily Publisher").
 
 
