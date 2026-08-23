@@ -17,7 +17,6 @@ import {
 import { BrandVoice, RepurposedOutputPackage } from '@/lib/types/brand-repurposer';
 import { ArrowUpRight } from 'lucide-react';
 
-
 export default function Home() {
   const [mode, setMode] = useState<'ps1' | 'ps2'>('ps1');
 
@@ -59,7 +58,6 @@ export default function Home() {
     }
   }, []);
 
-
   // Initial mount load
   useEffect(() => {
     let ignore = false;
@@ -84,8 +82,6 @@ export default function Home() {
       ignore = true;
     };
   }, [handleSelectTrend]);
-
-
 
   const handleGenerateContent = async () => {
     if (!selectedTrend) return;
@@ -170,33 +166,33 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#ebebeb] text-[#222222] font-sans selection:bg-[#111111] selection:text-white pb-32">
-      {/* Awwwards Header */}
+    <div className="min-h-screen bg-[#f0f0f2] text-[#1a1a1e] font-sans selection:bg-[#111111] selection:text-white pb-40">
+      {/* Top Header */}
       <Header mode={mode} onChangeMode={setMode} onResetDemo={handleResetDemo} />
 
-      {/* Awwwards Iconic Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 text-center space-y-6">
+      {/* Hero Showcase Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 text-center space-y-7">
         {/* Site of the Day Badge */}
-        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#555555]">
+        <div className="inline-flex items-center gap-2.5 text-xs font-mono text-[#555555]">
           <span className="font-semibold text-[#111111]">Site of the Day</span>
-          <span className="bg-[#dedede] px-2 py-0.5 rounded-full text-[11px] font-bold text-[#111111]">
+          <span className="bg-[#dedfe5] px-2.5 py-0.5 rounded-full text-[11px] font-bold text-[#111111]">
             Aug 23, 2026
           </span>
           <span className="text-[#666666]">Score 9.84 of 10</span>
         </div>
 
-        {/* Giant Hero Headline (Kononenko Architectural Bureau Style) */}
-        <div className="space-y-1">
-          <h1 className="text-4xl sm:text-6xl md:text-8xl font-heading font-black tracking-tighter uppercase leading-[0.88] text-[#111111]">
+        {/* Hero Title */}
+        <div className="space-y-2">
+          <h1 className="text-5xl sm:text-7xl md:text-8xl font-heading font-black tracking-tight uppercase leading-[0.9] text-[#111111]">
             SIGNAL FORGE
           </h1>
-          <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-[0.9] text-[#444444]">
-            CONTENT ENGINE
+          <h2 className="text-3xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight uppercase leading-[0.95] text-[#444444]">
+            CONTENT INTELLIGENCE ENGINE
           </h2>
         </div>
 
         {/* Creator Tags */}
-        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium pt-2">
+        <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-medium pt-2">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-[10px]">
               C
@@ -226,38 +222,38 @@ export default function Home() {
         </div>
 
         {/* Hero Showcase Card */}
-        <div className="max-w-4xl mx-auto mt-8 p-6 rounded-3xl bg-white border border-[#dedede] shadow-lg text-left space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#f0f0f0]">
-            <div className="flex items-center gap-2">
+        <div className="max-w-4xl mx-auto mt-10 p-7 rounded-3xl bg-white border border-[#dedfe5] shadow-lg text-left space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#f0f1f5]">
+            <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-xs font-mono font-bold text-[#111111]">
-                {mode === 'ps1' ? 'TRIAL 1 · PS1 TREND DISCOVERY ENGINE' : 'TRIAL 1 · PS2 BRAND TRANSLATION STUDIO'}
+              <span className="text-xs font-mono font-bold text-[#111111] uppercase tracking-wider">
+                {mode === 'ps1' ? 'Live Market Trend Discovery' : 'Long-Form Brand Translation Studio'}
               </span>
             </div>
-            <div className="flex items-center gap-2 text-xs font-mono">
-              <span className="bg-[#f0f0f0] px-2.5 py-1 rounded-full text-[#555555]">
-                Pinecone Vector RAG: 96%
+            <div className="flex items-center gap-2.5 text-xs font-mono">
+              <span className="bg-[#f0f1f5] px-3 py-1 rounded-full text-[#444444] font-medium">
+                Vector Grounding: 96%
               </span>
-              <span className="bg-[#111111] text-white px-2.5 py-1 rounded-full font-bold">
-                Swytchcode Speed: 142ms
+              <span className="bg-[#141416] text-white px-3 py-1 rounded-full font-bold">
+                Kernel Speed: 142ms
               </span>
             </div>
           </div>
 
-          <p className="text-sm text-[#444444] leading-relaxed">
+          <p className="text-sm text-[#444444] leading-relaxed font-normal">
             {mode === 'ps1'
-              ? 'An autonomous trend intelligence and content development system. Grounded in real-time vector RAG memory with claim verification, repurposed into viral threads and short-form scripts, and dispatched on daily schedules.'
-              : 'A brand-focused content translation engine. Takes one long-form whitepaper or transcript and adapts it into multiple distinct platform formats (Shorts script, Twitter thread, Instagram caption, blog snippet) while preserving brand voice.'}
+              ? 'An autonomous trend intelligence and content distribution system. Discovers live market signals, verifies citations against Pinecone vector memory, synthesizes multi-platform social assets, and registers fixed daily distribution slots via Swytchcode.'
+              : 'A brand-focused content translation engine. Ingests long-form whitepapers, technical documentation, or video transcripts and adapts them into high-performing YouTube Shorts scripts, Twitter threads, Instagram captions, and technical briefings while preserving brand voice.'}
           </p>
         </div>
       </section>
 
       {/* Main Interactive Workspace */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
         {mode === 'ps1' ? (
           <>
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              {/* Left Column: Signals Radar */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
+              {/* Left Column: Live Signals */}
               <div className="lg:col-span-5">
                 <TrendRadar
                   trends={trends}
@@ -267,8 +263,8 @@ export default function Home() {
                 />
               </div>
 
-              {/* Right Column: Memory Vault & Multi-Format Publisher */}
-              <div className="lg:col-span-7 space-y-8">
+              {/* Right Column: Memory Vault & Multi-Platform Publisher */}
+              <div className="lg:col-span-7 space-y-12">
                 <ProvenanceInspector
                   evidence={evidence}
                   trendTitle={selectedTrend?.title || null}
@@ -289,8 +285,8 @@ export default function Home() {
             <SchedulerTimeline dispatches={dispatches} />
           </>
         ) : (
-          /* PS2 Mode: Brand Repurposing Studio */
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          /* PS2 Mode: Repurposing Studio Workspace */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14">
             <div className="lg:col-span-5">
               <BrandSourceInput
                 onRepurpose={handleRepurposePS2}
@@ -305,48 +301,48 @@ export default function Home() {
         )}
       </main>
 
-      {/* Awwwards Iconic Floating Bottom Capsule Dock */}
-      <div className="fixed bottom-6 inset-x-0 flex justify-center z-50 pointer-events-none px-4">
-        <div className="floating-dock pointer-events-auto px-4 py-2.5 flex items-center gap-3 text-xs shadow-2xl">
+      {/* Floating Capsule Dock */}
+      <div className="fixed bottom-8 inset-x-0 flex justify-center z-50 pointer-events-none px-4">
+        <div className="floating-dock pointer-events-auto px-5 py-3 flex items-center gap-4 text-xs shadow-2xl">
           <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center font-heading font-black text-xs">
             W.
           </div>
 
-          <div className="hidden sm:flex items-center gap-3 font-medium text-[#aaaaaa]">
+          <div className="hidden sm:flex items-center gap-4 font-semibold text-[#aaaaaa]">
             <button
               onClick={() => setMode('ps1')}
               className={`hover:text-white transition-colors ${
                 mode === 'ps1' ? 'text-white font-bold' : ''
               }`}
             >
-              Signals (PS1)
+              Live Intelligence
             </button>
-            <span>/</span>
+            <span>•</span>
             <button
               onClick={() => setMode('ps2')}
               className={`hover:text-white transition-colors ${
                 mode === 'ps2' ? 'text-white font-bold' : ''
               }`}
             >
-              Studio (PS2)
+              Repurposing Studio
             </button>
-            <span>/</span>
+            <span>•</span>
             <button
               onClick={() => {
                 if (trends.length > 0) handleSelectTrend(trends[0]);
               }}
               className="hover:text-white transition-colors"
             >
-              RAG Vault
+              Fact Vault
             </button>
           </div>
 
           <button
             onClick={() => setMode(mode === 'ps1' ? 'ps2' : 'ps1')}
-            className="px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-[#e0e0e0] transition-colors flex items-center gap-1 shadow-xs"
+            className="px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-[#e0e0e0] transition-colors flex items-center gap-1.5 shadow-xs"
           >
-            <span>{mode === 'ps1' ? 'Try PS2 Studio' : 'Try PS1 Radar'}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <span>{mode === 'ps1' ? 'Open Studio' : 'Open Intelligence'}</span>
+            <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
       </div>
