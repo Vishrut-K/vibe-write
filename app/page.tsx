@@ -1,68 +1,218 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useEffect, useCallback } from 'react';
+import { Header } from '@/components/header';
+import { TrendRadar } from '@/components/trend-radar';
+import { ProvenanceInspector } from '@/components/provenance-inspector';
+import { ContentRepurposer } from '@/components/content-repurposer';
+import { SchedulerTimeline } from '@/components/scheduler-timeline';
+import {
+  TrendItem,
+  RAGEvidenceChunk,
+  ContentRepurposePackage,
+  ScheduledDispatch,
+} from '@/lib/types/signal-forge';
 
 export default function Home() {
+  const [trends, setTrends] = useState<TrendItem[]>([]);
+  const [selectedTrend, setSelectedTrend] = useState<TrendItem | null>(null);
+  const [evidence, setEvidence] = useState<RAGEvidenceChunk[]>([]);
+  const [contentPackage, setContentPackage] = useState<ContentRepurposePackage | null>(null);
+  const [dispatches, setDispatches] = useState<ScheduledDispatch[]>([]);
+
+  const [isLoadingTrends, setIsLoadingTrends] = useState<boolean>(true);
+  const [isLoadingRAG, setIsLoadingRAG] = useState<boolean>(false);
+  const [isGeneratingContent, setIsGeneratingContent] = useState<boolean>(false);
+  const [isScheduling, setIsScheduling] = useState<boolean>(false);
+
+  const handleSelectTrend = useCallback(async (trend: TrendItem) => {
+    setSelectedTrend(trend);
+    setContentPackage(null);
+    setIsLoadingRAG(true);
+
+    try {
+      const res = await fetch('/api/rag', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ trendId: trend.id }),
+      });
+      const data = await res.json();
+      if (data.success && Array.isArray(data.evidence)) {
+        setEvidence(data.evidence);
+      }
+    } catch (err) {
+      console.error('Failed to load RAG evidence:', err);
+    } finally {
+      setIsLoadingRAG(false);
+    }
+  }, []);
+
+  const loadTrends = useCallback(async () => {
+    try {
+      const res = await fetch('/api/trends');
+      const data = await res.json();
+      if (data.success && Array.isArray(data.trends)) {
+        setTrends(data.trends);
+        // Auto-select first trend
+        if (data.trends.length > 0) {
+          handleSelectTrend(data.trends[0]);
+        }
+      }
+    } catch (err) {
+      console.error('Failed to load trends:', err);
+    } finally {
+      setIsLoadingTrends(false);
+    }
+  }, [handleSelectTrend]);
+
+  // Load trends on initial mount
+  useEffect(() => {
+    let isMounted = true;
+    fetch('/api/trends')
+      .then((res) => res.json())
+      .then((data) => {
+        if (!isMounted) return;
+        if (data.success && Array.isArray(data.trends)) {
+          setTrends(data.trends);
+          if (data.trends.length > 0) {
+            handleSelectTrend(data.trends[0]);
+          }
+        }
+      })
+      .catch((err) => console.error('Failed to fetch trends in effect:', err))
+      .finally(() => {
+        if (isMounted) setIsLoadingTrends(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, [handleSelectTrend]);
+
+  const handleGenerateContent = async () => {
+    if (!selectedTrend) return;
+    setIsGeneratingContent(true);
+
+    try {
+      const res = await fetch('/api/generate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          trendId: selectedTrend.id,
+          trendTitle: selectedTrend.title,
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.contentPackage) {
+        setContentPackage(data.contentPackage);
+      }
+    } catch (err) {
+      console.error('Failed to generate content:', err);
+    } finally {
+      setIsGeneratingContent(false);
+    }
+  };
+
+  const handleScheduleDispatch = async (channel: 'twitter' | 'linkedin' | 'telegram') => {
+    if (!contentPackage || !selectedTrend) return;
+    setIsScheduling(true);
+
+    try {
+      const res = await fetch('/api/schedule', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contentId: contentPackage.id,
+          trendTitle: selectedTrend.title,
+          channel,
+          scheduledTime: '09:00 AM IST (Daily Fixed Slot)',
+        }),
+      });
+      const data = await res.json();
+      if (data.success && data.dispatch) {
+        setDispatches((prev) => [data.dispatch, ...prev]);
+      }
+    } catch (err) {
+      console.error('Failed to schedule dispatch:', err);
+    } finally {
+      setIsScheduling(false);
+    }
+  };
+
+  const handleResetDemo = () => {
+    setContentPackage(null);
+    setDispatches([]);
+    if (trends.length > 0) {
+      handleSelectTrend(trends[0]);
+    }
+  };
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans selection:bg-orange-500 selection:text-slate-950">
+      {/* Top Bar Navigation */}
+      <Header onResetDemo={handleResetDemo} />
+
+      {/* Main Container */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        {/* Banner Announcement */}
+        <div className="p-4 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-900/90 to-slate-950 border border-slate-800 shadow-xl flex items-center justify-between">
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                Live Prototype
+              </span>
+              <h2 className="font-semibold text-sm text-slate-200">
+                Signal Forge · Trial 1 RAG Content Automation Engine
+              </h2>
+            </div>
+            <p className="text-xs text-slate-400 mt-0.5">
+              Every external call (Reddit trends &rarr; Pinecone RAG &rarr; OpenAI generation &rarr; Google Calendar daily post) routes server-side through Swytchcode.
+            </p>
+          </div>
+
+          <button
+            onClick={() => {
+              setIsLoadingTrends(true);
+              loadTrends();
+            }}
+            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 font-medium transition-colors"
           >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
+            Refresh Signals
+          </button>
+        </div>
+
+        {/* Dashboard Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          {/* Column Left: Discovery Radar */}
+          <div className="lg:col-span-5">
+            <TrendRadar
+              trends={trends}
+              selectedTrendId={selectedTrend?.id || null}
+              onSelectTrend={handleSelectTrend}
+              isLoading={isLoadingTrends}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Column Right: RAG Provenance & Multi-Format Generation */}
+          <div className="lg:col-span-7 space-y-8">
+            <ProvenanceInspector
+              evidence={evidence}
+              trendTitle={selectedTrend?.title || null}
+              isLoading={isLoadingRAG}
+              onGenerateContent={handleGenerateContent}
+              isGenerating={isGeneratingContent}
+            />
+
+            <ContentRepurposer
+              pkg={contentPackage}
+              onSchedule={handleScheduleDispatch}
+              isScheduling={isScheduling}
+            />
+          </div>
         </div>
+
+        {/* Bottom Section: Fixed-Time Daily Scheduler Audit Log */}
+        <SchedulerTimeline dispatches={dispatches} />
       </main>
     </div>
   );
