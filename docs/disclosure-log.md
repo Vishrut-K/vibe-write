@@ -1,0 +1,37 @@
+# AI & Tool Disclosure Log
+
+This document serves as the mandatory running disclosure log for all AI agent and tool usage during the **Vibe Wright** competition.
+
+---
+
+## Disclosure Guidelines
+* **What to log:** Significant AI assistance including architecture generation, feature implementation, algorithms, debugging, API integration, UI generation, refactoring, and testing.
+* **What not to log:** Trivial prompts, single typo fixes, or syntax lookups.
+* **Accuracy:** No fabricated prompts, tools, or events.
+
+---
+
+## Log Entries
+
+### Entry 001 — Initial Project Scaffolding & AI Memory Setup
+* **Timestamp:** 2026-08-23 10:50 IST
+* **Trial / Phase:** Setup & Foundation
+* **Agent / Tool:** Antigravity IDE & Antigravity Agent
+* **Purpose:** Inspect repository foundation, verify Next.js scaffold from `next-temp/`, merge application into repository root, establish `.ai/` persistent memory system, and configure multi-agent operating rules.
+* **Key Prompt / Request:**
+  > "You are the lead setup agent for the Vibe Wright project... Inspect repository, preserve foundation, create persistent AI memory (.ai/), merge Next.js into root, configure project defaults, and verify."
+* **AI-Generated Work:**
+  * Created `.ai/` memory system (`PROJECT-CONTEXT.md`, `CURRENT-STATE.md`, `DECISIONS.md`, `TASKS.md`, `SESSION-LOG.md`).
+  * Updated `.agents/rules/hackathon-development.md` for Vibe Wright multi-agent workflows.
+  * Structured `docs/disclosure-log.md`, `docs/architecture.md`, `docs/decisions.md`, and `README.md`.
+  * Merged and verified Next.js 16.3.2 application at repository root.
+* **Human Decisions:**
+  * Adopted Next.js App Router + React 19 + TypeScript + Tailwind CSS v4 stack.
+  * Standardized on dual-agent workflow (Antigravity + Claude Code) with shared `.ai/` memory.
+* **Human Modifications:**
+  * Initial prompt and architecture constraints provided by team lead.
+* **Result:** Success (Clean root Next.js app, typechecked, lint passing, persistent memory operational).
+
+---
+
+<!-- Future entries will be appended below in the same format -->
