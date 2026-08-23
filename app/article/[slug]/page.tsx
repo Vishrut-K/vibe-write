@@ -1,6 +1,6 @@
 'use client';
 
-import { use, useState, useEffect } from 'react';
+import { use, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -148,31 +148,16 @@ const ARTICLES_DATABASE: Record<string, ArticleData> = {
   },
 };
 
+import { useTheme } from '@/lib/hooks/use-theme';
+
 export default function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const resolvedParams = use(params);
   const slug = resolvedParams.slug || 'autonomous-ai-agent-swarms';
   const article = ARTICLES_DATABASE[slug] || ARTICLES_DATABASE['autonomous-ai-agent-swarms'];
 
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      return (localStorage.getItem('sf_theme') as 'light' | 'dark') || 'light';
-    }
-    return 'light';
-  });
+  const { theme, toggleTheme } = useTheme();
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    document.body.classList.remove('theme-light', 'theme-dark');
-    document.body.classList.add(`theme-${theme}`);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    localStorage.setItem('sf_theme', nextTheme);
-    document.body.classList.remove('theme-light', 'theme-dark');
-    document.body.classList.add(`theme-${nextTheme}`);
-  };
 
   const handleShare = () => {
     if (typeof window !== 'undefined') {

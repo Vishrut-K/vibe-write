@@ -17,6 +17,8 @@ import {
 import { BrandVoice, RepurposedOutputPackage } from '@/lib/types/brand-repurposer';
 import { AlertCircle, RefreshCw, X } from 'lucide-react';
 
+import { useTheme } from '@/lib/hooks/use-theme';
+
 interface AppError {
   message: string;
   category?: 'network' | 'auth' | 'rate_limit' | 'validation' | 'internal';
@@ -26,12 +28,7 @@ interface AppError {
 
 export default function Home() {
   const [mode, setMode] = useState<'ps1' | 'ps2'>('ps1');
-  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
-    if (typeof window !== 'undefined') {
-      return (localStorage.getItem('sf_theme') as 'light' | 'dark') || 'light';
-    }
-    return 'light';
-  });
+  const { theme, toggleTheme } = useTheme();
 
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [appError, setAppError] = useState<AppError | null>(null);
@@ -52,17 +49,6 @@ export default function Home() {
   const [repurposedPackage, setRepurposedPackage] = useState<RepurposedOutputPackage | null>(null);
   const [isTranslatingPS2, setIsTranslatingPS2] = useState<boolean>(false);
 
-  // Sync theme class on body
-  useEffect(() => {
-    document.body.classList.remove('theme-light', 'theme-dark');
-    document.body.classList.add(`theme-${theme}`);
-  }, [theme]);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    localStorage.setItem('sf_theme', nextTheme);
-  };
 
   // Bug 8 Fix: Clear both evidence and contentPackage immediately to prevent stale citations
   const handleSelectTrend = useCallback(async (trend: TrendItem) => {
