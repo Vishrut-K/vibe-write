@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Header } from '@/components/header';
 import { TrendRadar } from '@/components/trend-radar';
 import { ProvenanceInspector } from '@/components/provenance-inspector';
@@ -25,12 +25,9 @@ export default function Home() {
     return 'light';
   });
 
-  // Sync theme class on body
-  useEffect(() => {
-    document.body.classList.remove('theme-light', 'theme-dark');
-    document.body.classList.add(`theme-${theme}`);
-  }, [theme]);
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
+  // PS1 State
   const [trends, setTrends] = useState<TrendItem[]>([]);
   const [selectedTrend, setSelectedTrend] = useState<TrendItem | null>(null);
   const [evidence, setEvidence] = useState<RAGEvidenceChunk[]>([]);
@@ -46,13 +43,16 @@ export default function Home() {
   const [repurposedPackage, setRepurposedPackage] = useState<RepurposedOutputPackage | null>(null);
   const [isTranslatingPS2, setIsTranslatingPS2] = useState<boolean>(false);
 
+  // Sync theme class on body
+  useEffect(() => {
+    document.body.classList.remove('theme-light', 'theme-dark');
+    document.body.classList.add(`theme-${theme}`);
+  }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(nextTheme);
     localStorage.setItem('sf_theme', nextTheme);
-    document.body.classList.remove('theme-light', 'theme-dark');
-    document.body.classList.add(`theme-${nextTheme}`);
   };
 
   const handleSelectTrend = useCallback(async (trend: TrendItem) => {
@@ -101,6 +101,19 @@ export default function Home() {
       ignore = true;
     };
   }, [handleSelectTrend]);
+
+  // Live filter for trends based on search query
+  const filteredTrends = useMemo(() => {
+    if (!searchQuery.trim()) return trends;
+    const q = searchQuery.toLowerCase();
+    const matches = trends.filter(
+      (t) =>
+        t.title.toLowerCase().includes(q) ||
+        t.snippet.toLowerCase().includes(q) ||
+        t.source.toLowerCase().includes(q)
+    );
+    return matches;
+  }, [trends, searchQuery]);
 
   const handleGenerateContent = async () => {
     if (!selectedTrend) return;
@@ -179,6 +192,7 @@ export default function Home() {
     setContentPackage(null);
     setDispatches([]);
     setRepurposedPackage(null);
+    setSearchQuery('');
     if (trends.length > 0) {
       handleSelectTrend(trends[0]);
     }
@@ -192,6 +206,8 @@ export default function Home() {
         onChangeMode={setMode}
         theme={theme}
         onToggleTheme={toggleTheme}
+        searchQuery={searchQuery}
+        onSearchChange={setSearchQuery}
         onResetDemo={handleResetDemo}
       />
 
@@ -254,7 +270,7 @@ export default function Home() {
               {/* Left Column: Live Signals */}
               <div className="lg:col-span-5">
                 <TrendRadar
-                  trends={trends}
+                  trends={filteredTrends}
                   selectedTrendId={selectedTrend?.id || null}
                   onSelectTrend={handleSelectTrend}
                   isLoading={isLoadingTrends}
@@ -289,6 +305,7 @@ export default function Home() {
               <BrandSourceInput
                 onRepurpose={handleRepurposePS2}
                 isTranslating={isTranslatingPS2}
+                searchQuery={searchQuery}
               />
             </div>
 

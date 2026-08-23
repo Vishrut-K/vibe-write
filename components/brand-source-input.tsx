@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { BrandVoice, LongFormSample } from '@/lib/types/brand-repurposer';
 import { SampleTranscripts } from '@/lib/data/sample-transcripts';
 import { Sparkles, Sliders, ArrowRight } from 'lucide-react';
@@ -8,14 +8,29 @@ import { Sparkles, Sliders, ArrowRight } from 'lucide-react';
 interface BrandSourceInputProps {
   onRepurpose: (text: string, title: string, voice: BrandVoice) => void;
   isTranslating: boolean;
+  searchQuery?: string;
 }
 
-export function BrandSourceInput({ onRepurpose, isTranslating }: BrandSourceInputProps) {
-  const samples = SampleTranscripts.getSamples();
-  const [selectedSampleId, setSelectedSampleId] = useState<string>(samples[0].id);
-  const [customText, setCustomText] = useState<string>(samples[0].fullText);
-  const [sourceTitle, setSourceTitle] = useState<string>(samples[0].title);
+export function BrandSourceInput({ onRepurpose, isTranslating, searchQuery = '' }: BrandSourceInputProps) {
+  const allSamples = SampleTranscripts.getSamples();
+  const [selectedSampleId, setSelectedSampleId] = useState<string>(allSamples[0].id);
+  const [customText, setCustomText] = useState<string>(allSamples[0].fullText);
+  const [sourceTitle, setSourceTitle] = useState<string>(allSamples[0].title);
   const [selectedVoice, setSelectedVoice] = useState<BrandVoice>('technical');
+
+  // Filter samples based on search query
+  const samples = useMemo(() => {
+    if (!searchQuery.trim()) return allSamples;
+    const q = searchQuery.toLowerCase();
+    const filtered = allSamples.filter(
+      (s) =>
+        s.title.toLowerCase().includes(q) ||
+        s.category.toLowerCase().includes(q) ||
+        s.excerpt.toLowerCase().includes(q) ||
+        s.fullText.toLowerCase().includes(q)
+    );
+    return filtered.length > 0 ? filtered : allSamples;
+  }, [allSamples, searchQuery]);
 
   const handleSelectSample = (sample: LongFormSample) => {
     setSelectedSampleId(sample.id);
@@ -47,9 +62,16 @@ export function BrandSourceInput({ onRepurpose, isTranslating }: BrandSourceInpu
 
       {/* Preset Samples Selector */}
       <div className="space-y-3">
-        <label className="text-xs font-mono uppercase tracking-wider text-[#777777] font-bold block">
-          Preset Sample Documents:
-        </label>
+        <div className="flex items-center justify-between">
+          <label className="text-xs font-mono uppercase tracking-wider text-[#777777] font-bold block">
+            Preset Sample Documents:
+          </label>
+          {searchQuery && (
+            <span className="text-[11px] font-mono text-amber-600 font-bold">
+              Filtered by: &quot;{searchQuery}&quot;
+            </span>
+          )}
+        </div>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
           {samples.map((sample) => {
             const isSelected = selectedSampleId === sample.id;

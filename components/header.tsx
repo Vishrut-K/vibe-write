@@ -1,16 +1,26 @@
 'use client';
 
-import { Search, Sparkles, RefreshCw, Zap, Radio, Sun, Moon } from 'lucide-react';
+import { Search, Sparkles, RefreshCw, Zap, Radio, Sun, Moon, X } from 'lucide-react';
 
 interface HeaderProps {
   mode: 'ps1' | 'ps2';
   onChangeMode: (mode: 'ps1' | 'ps2') => void;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
   onResetDemo?: () => void;
 }
 
-export function Header({ mode, onChangeMode, theme, onToggleTheme, onResetDemo }: HeaderProps) {
+export function Header({
+  mode,
+  onChangeMode,
+  theme,
+  onToggleTheme,
+  searchQuery,
+  onSearchChange,
+  onResetDemo,
+}: HeaderProps) {
   const isDark = theme === 'dark';
 
   return (
@@ -76,19 +86,33 @@ export function Header({ mode, onChangeMode, theme, onToggleTheme, onResetDemo }
           </nav>
         </div>
 
-        {/* Center Search Input */}
+        {/* Center Live Search Input */}
         <div className="hidden md:flex flex-1 max-w-sm items-center relative">
           <Search className="w-4 h-4 text-[#888888] absolute left-3.5 pointer-events-none" />
           <input
             type="text"
-            readOnly
-            value="Search trends, vectors, and transcripts..."
-            className={`w-full pl-10 pr-4 py-2.5 rounded-xl text-xs focus:outline-none cursor-default font-normal transition-colors ${
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            placeholder={
+              mode === 'ps1'
+                ? 'Search signals, topics, sources...'
+                : 'Search documents, topics, transcripts...'
+            }
+            className={`w-full pl-10 pr-9 py-2.5 rounded-xl text-xs font-medium focus:outline-none transition-colors shadow-2xs ${
               isDark
-                ? 'bg-[#181a1f] border border-[#272930] text-[#999999]'
-                : 'bg-[#e5e7eb]/80 border border-[#d8dae0] text-[#555555]'
+                ? 'bg-[#181a1f] border border-[#272930] text-white focus:border-[#4d515f] placeholder:text-[#666666]'
+                : 'bg-white border border-[#d8dae0] text-[#111111] focus:border-[#111111] placeholder:text-[#888888]'
             }`}
           />
+          {searchQuery && (
+            <button
+              onClick={() => onSearchChange('')}
+              className="absolute right-3 p-1 rounded-full text-[#888888] hover:text-black dark:hover:text-white"
+              title="Clear Search"
+            >
+              <X className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
         {/* Right Actions */}
