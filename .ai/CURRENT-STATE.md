@@ -19,17 +19,20 @@
 * [x] Initialized Swytchcode configuration (`tooling.json`, `GEMINI.md`) via `swytchcode init`.
 * [x] Configured `.gitignore` for `.swytchcode/*` local cache while preserving `tooling.json`.
 * [x] Created server-side reusable execution layer in `lib/swytchcode/` (`client.ts`, `types.ts`, `README.md`).
+* [x] Enforced mandatory 3-person Team Git Workflow, Swytchcode-First Strategy, Problem Statement Workflow, and Pre-Merge Safety Rules in `.agents/rules/hackathon-development.md` and `AGENTS.md`.
+
 
 ## What Is Currently Being Worked On
-* Swytchcode core foundation established; awaiting Trial 1 problem statement release for specific tool selection.
+* **Active Target:** Prototype 1 — Trial 1: The Content Engine (Problem Statement 1: RAG-based Trend Automation Engine).
+* Pre-event architectural planning, generic service boundary design, and Swytchcode discovery.
 
 ## Immediate Next Actions
-1. Await Trial 1 problem statement release.
-2. Use `npx swytchcode search <intent>` / `npx swytchcode add <canonical_id>` to select problem-specific tools once released.
-3. Formulate prototype concept, UX flow, and API architecture tailored to the problem statement.
-4. Install necessary UI utilities (e.g., `lucide-react`, `clsx`, `tailwind-merge`, or `shadcn/ui` components) when building features.
+1. Finalize non-prebuilt generic architecture & Swytchcode integration strategy for Prototype 1.
+2. Prepare generic UI shell and server-side interfaces without violating Original Work rules.
+3. Validate available Swytchcode tools for discovery, RAG, LLM, publishing, and scheduling.
 
+## Active Environment & Specifications
+* **Competition:** VibeWright (Trial 1 — The Content Engine / Problem Statement 1)
+* **Node Version:** Node v22.23.2, npm 10.9.8
+* **Swytchcode:** CLI v2.20.15 & `@swytchcode/runtime` v1.1.6 operational in `sandbox` mode.
 
-## Known Issues & Warnings
-* **Node.js Engine Warning:** Current local environment is using Node `v23.1.0` (Current/non-LTS). While functioning, Node `v20 LTS` or `v22 LTS` is recommended across team members for optimal toolchain stability.
-* **No Problem Statement Yet:** Product code implementation is paused until the official competition problem statement is released.

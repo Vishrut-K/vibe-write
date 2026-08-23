@@ -13,7 +13,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 1. **Persistent Memory System:**
    - Before any work, read `.ai/PROJECT-CONTEXT.md` and `.ai/CURRENT-STATE.md`.
    - After substantial work, update `.ai/CURRENT-STATE.md`, `.ai/TASKS.md`, `.ai/DECISIONS.md`, and `.ai/SESSION-LOG.md`.
-2. **AI Disclosure Logging:**
+2. **Team Git Workflow (3-Person Shared Repository):**
+   - Never develop directly on `main` (`main` is the known-good, demoable branch).
+   - Create short-lived feature branches (`feat/<short-task-name>`) from latest `main`.
+   - Never force-push, reset shared history, overwrite uncommitted work, or commit secrets.
+   - Merge `main` into feature branches and resolve conflicts manually before PR/merge.
+3. **Swytchcode-First API Strategy:**
+   - Swytchcode is a CORE technology and major judging criterion.
+   - Always route server-side tool calls through Swytchcode (`lib/swytchcode/client.ts`).
+   - Direct HTTP calls require explicit documented justification in `.ai/DECISIONS.md`.
+4. **Problem Statement Workflow:**
+   - Do NOT start coding immediately upon new problem statement release.
+   - Analyze requirements, define vertical slice, map agents & Swytchcode tools, and create feature branches first.
+5. **AI Disclosure Logging:**
    - Log meaningful AI tasks/prompts in `docs/disclosure-log.md`.
-3. **Repository Rules:**
+6. **Repository Rules:**
    - See `.agents/rules/hackathon-development.md` for complete operating rules and constraints.
+

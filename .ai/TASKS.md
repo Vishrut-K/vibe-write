@@ -1,10 +1,11 @@
 # Project Tasks
 
 ## Critical
-* [ ] Await Trial 1 problem statement release.
-* [ ] Discover and enable problem-specific Swytchcode tools (`npx swytchcode search <intent>`) once problem statement is released.
-* [ ] Architect Trial 1 prototype domain model and core user flow once problem statement is available.
-* [ ] Implement Trial 1 core MVP features with high visual polish and reliability.
+* [x] Receive Trial 1 Problem Statement 1: "Build a RAG-based automation tool that retrieves current trends (news, social chatter, emerging topics), generates content grounded in them, and posts it automatically at a fixed time each day."
+* [ ] Finalize non-prebuilt system architecture and candidate selection for Signal Forge (Trial 1).
+* [ ] Verify and enable exact Swytchcode tools (`Reddit`, `Twitter`, `LinkedIn`, `Pinecone`, `OpenAI`, `Google Calendar`) in `tooling.json`.
+* [ ] Implement Trial 1 vertical slice without violating Original Work rules.
+
 
 ## Important
 * [ ] Keep `docs/disclosure-log.md` up-to-date with all AI agent interactions and prompts.

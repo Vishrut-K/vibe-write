@@ -56,5 +56,26 @@ This document serves as the mandatory running disclosure log for all AI agent an
 
 ---
 
+### Entry 003 — Mandatory Team Git Workflow & Swytchcode Directive Enforcement
+* **Timestamp:** 2026-08-23 12:24 IST
+* **Trial / Phase:** Setup & Governance
+* **Agent / Tool:** Antigravity IDE & Antigravity Agent
+* **Purpose:** Update project operating rules to strictly enforce mandatory 3-person team Git workflow (feature branching `feat/*`, `main` demoable protection, merge hygiene), Swytchcode-first API strategy, modular file ownership, problem statement workflow, and pre-merge safety verification.
+* **Key Prompt / Request:**
+  > "Update the existing Vibe Wright agent rules to enforce the following as mandatory project-wide rules... Mandatory Team Git Workflow... Working on a Feature Branch... Keeping a Feature Branch Current... Pull Request / Merge Workflow... File Ownership... Swytchcode is Mandatory... Problem Statement Workflow... Final Safety Rule..."
+* **AI-Generated Work:**
+  * Updated `.agents/rules/hackathon-development.md` with Sections 2 (Team Git Workflow), 3 (Feature Branching), 4 (Branch Update & Merge), 5 (Modular Ownership), 6 (Swytchcode Mandate), 7 (Problem Statement Workflow), 8 (Memory/Disclosure), 9 (Tech Stack), and 10 (Pre-Merge Safety Checklist).
+  * Updated `AGENTS.md` with explicit team Git workflow, Swytchcode, and problem statement directives.
+  * Updated `.ai/PROJECT-CONTEXT.md` and `.ai/CURRENT-STATE.md`.
+* **Human Decisions:**
+  * Established `main` as protected, known-good demoable branch; all agent work must occur on feature branches (`feat/*`).
+  * Enforced Swytchcode-first API strategy across all 3 team members and AI coding agents.
+* **Human Modifications:**
+  * User requested explicit integration of 10 mandatory rule sections into agent governance files.
+* **Result:** Success (Rules updated, existing content preserved, TypeScript & ESLint clean, no secrets committed).
+
+---
+
 <!-- Future entries will be appended below in the same format -->
+
 

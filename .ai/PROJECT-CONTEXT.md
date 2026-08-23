@@ -41,6 +41,11 @@ Unless explicitly required by the problem statement:
 * No complex redundant state managers (Zustand/Redux) if React state / URL state suffices
 
 ## Repository Conventions & Coordination
+* **Team Git Branching Workflow:**
+  * `main` is the shared, known-good, demoable baseline branch.
+  * Development MUST occur on short-lived feature branches (`feat/<short-task-name>`).
+  * Direct development on `main`, force-pushing, or resetting shared history is strictly forbidden.
+  * Feature branches are updated from `main` (`git merge main`), conflict-resolved manually, validated, and merged via PR after review.
 * **Persistent AI Memory (`.ai/`):** Shared source of truth between Antigravity and Claude Code.
 * **Agent Etiquette:**
   * Always read `.ai/PROJECT-CONTEXT.md` and `.ai/CURRENT-STATE.md` before starting tasks.
@@ -49,3 +54,4 @@ Unless explicitly required by the problem statement:
 * **Repository Safety:**
   * Never commit `.env` or API credentials.
   * Do not run destructive Git commands (`git reset --hard`, `git push --force`, deleting `.git`).
+
