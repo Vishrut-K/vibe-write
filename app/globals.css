@@ -2,103 +2,78 @@
 
 @layer base {
   body {
-    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-    transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: #08090a;
+    color: #8a8f98;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.011em;
   }
 }
 
-/* Dark Mode (Linear Jet Black) */
-.dark body,
-body.dark {
-  background-color: #08090a;
-  color: #f3f4f6;
+/* Linear Hairline Card Styling */
+.linear-card {
+  background-color: #0e0f12;
+  border: 1px solid #22242a;
+  border-radius: 12px;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.dark .bg-app-canvas {
-  background-color: #08090a;
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 24px 24px;
+.linear-card-hover:hover {
+  border-color: #363a45;
+  background-color: #121318;
 }
 
-.dark .impeccable-card {
-  background-color: rgba(15, 16, 18, 0.85);
-  backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  color: #f3f4f6;
+.linear-active-card {
+  background-color: #14151a;
+  border-color: #5e6ad2;
+  box-shadow: 0 0 20px rgba(94, 106, 210, 0.15);
 }
 
-.dark .impeccable-card-hover:hover {
-  border-color: rgba(249, 115, 22, 0.4);
-  box-shadow: 0 0 25px rgba(249, 115, 22, 0.12);
+/* Linear Typography Helpers */
+.linear-[#5e6ad2] {
+  color: #5e6ad2;
 }
 
-.dark .text-heading {
-  color: #f8fafc;
+.linear-btn-primary {
+  background-color: #f7f8f8;
+  color: #08090a;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.15s ease;
 }
 
-.dark .text-body {
-  color: #94a3b8;
+.linear-btn-primary:hover {
+  background-color: #ffffff;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
 }
 
-.dark .bg-subtle {
-  background-color: rgba(15, 23, 42, 0.8);
-  border-color: rgba(255, 255, 255, 0.08);
+.linear-btn-secondary {
+  background-color: #141519;
+  color: #f7f8f8;
+  border: 1px solid #262830;
+  border-radius: 8px;
+  transition: all 0.15s ease;
 }
 
-/* Light Mode (Neo-Mirai Warm Editorial Paper Canvas) */
-.light body,
-body.light {
-  background-color: #f5f0e6;
-  color: #1c1917;
+.linear-btn-secondary:hover {
+  background-color: #1c1d24;
+  border-color: #383b47;
 }
 
-.light .bg-app-canvas {
-  background-color: #f5f0e6;
-  background-image: radial-gradient(circle, rgba(120, 100, 70, 0.08) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.light .impeccable-card {
-  background-color: rgba(252, 250, 245, 0.95);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(210, 198, 180, 0.7);
-  color: #1c1917;
-  box-shadow: 0 4px 20px -2px rgba(180, 160, 130, 0.15);
-}
-
-.light .impeccable-card-hover:hover {
-  border-color: rgba(200, 90, 50, 0.5);
-  box-shadow: 0 8px 30px -4px rgba(200, 90, 50, 0.15);
-}
-
-.light .text-heading {
-  color: #1c1917;
-}
-
-.light .text-body {
-  color: #57534e;
-}
-
-.light .bg-subtle {
-  background-color: rgba(245, 240, 230, 0.9);
-  border-color: rgba(220, 210, 195, 0.8);
-}
-
-/* Custom Sleek Scrollbar */
+/* Custom Linear Scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #08090a;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 120, 0.3);
+  background: #22242a;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(120, 120, 120, 0.5);
+  background: #363a45;
 }
