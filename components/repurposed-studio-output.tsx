@@ -257,17 +257,28 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
         {/* Blog Snippet with Published Article Page Preview Modal */}
         {activeTab === 'blog' && (
           <div className="space-y-4">
-            <div className="flex justify-between items-center pb-2 border-b border-[#f0f1f5] dark:border-[#1f2127]">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[#f0f1f5] dark:border-[#1f2127]">
               <span className="text-xs font-mono uppercase tracking-wider text-purple-500 font-bold">
                 Technical Briefing:
               </span>
-              <button
-                onClick={() => setShowBlogModal(true)}
-                className="flex items-center gap-1.5 text-xs bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-3.5 py-1.5 rounded-full font-bold hover:opacity-80 transition-opacity"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Preview Published Article Page</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setShowBlogModal(true)}
+                  className="flex items-center gap-1.5 text-xs subtle-inset px-3 py-1 rounded-full font-bold hover:opacity-80 transition-opacity"
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Quick Modal</span>
+                </button>
+                <a
+                  href="/article/autonomous-ai-agent-swarms"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex items-center gap-1.5 text-xs bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-3.5 py-1 rounded-full font-bold hover:opacity-80 transition-opacity"
+                >
+                  <ExternalLink className="w-3.5 h-3.5" />
+                  <span>Open Live Page ↗</span>
+                </a>
+              </div>
             </div>
             <div className="p-5 rounded-2xl subtle-inset whitespace-pre-wrap leading-relaxed text-sm">
               {pkg.outputs.blogSnippet}
