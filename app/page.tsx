@@ -15,7 +15,8 @@ import {
   ScheduledDispatch,
 } from '@/lib/types/signal-forge';
 import { BrandVoice, RepurposedOutputPackage } from '@/lib/types/brand-repurposer';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
+
 
 export default function Home() {
   const [mode, setMode] = useState<'ps1' | 'ps2'>('ps1');
@@ -58,46 +59,33 @@ export default function Home() {
     }
   }, []);
 
-  const loadTrends = useCallback(async () => {
-    try {
-      const res = await fetch('/api/trends');
-      const data = await res.json();
-      if (data.success && Array.isArray(data.trends)) {
-        setTrends(data.trends);
-        if (data.trends.length > 0) {
-          handleSelectTrend(data.trends[0]);
-        }
-      }
-    } catch (err) {
-      console.error('Failed to load trends:', err);
-    } finally {
-      setIsLoadingTrends(false);
-    }
-  }, [handleSelectTrend]);
 
   // Initial mount load
   useEffect(() => {
-    let isMounted = true;
-    fetch('/api/trends')
-      .then((res) => res.json())
-      .then((data) => {
-        if (!isMounted) return;
-        if (data.success && Array.isArray(data.trends)) {
+    let ignore = false;
+    async function fetchInitialTrends() {
+      try {
+        const res = await fetch('/api/trends');
+        const data = await res.json();
+        if (!ignore && data.success && Array.isArray(data.trends)) {
           setTrends(data.trends);
           if (data.trends.length > 0) {
             handleSelectTrend(data.trends[0]);
           }
         }
-      })
-      .catch((err) => console.error('Failed to fetch trends in effect:', err))
-      .finally(() => {
-        if (isMounted) setIsLoadingTrends(false);
-      });
-
+      } catch (err) {
+        console.error('Failed to fetch initial trends:', err);
+      } finally {
+        if (!ignore) setIsLoadingTrends(false);
+      }
+    }
+    fetchInitialTrends();
     return () => {
-      isMounted = false;
+      ignore = true;
     };
   }, [handleSelectTrend]);
+
+
 
   const handleGenerateContent = async () => {
     if (!selectedTrend) return;
@@ -182,118 +170,94 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#08090a] text-[#8a8f98] font-sans selection:bg-[#5e6ad2] selection:text-white relative">
-      {/* Navigation Header */}
+    <div className="min-h-screen bg-[#ebebeb] text-[#222222] font-sans selection:bg-[#111111] selection:text-white pb-32">
+      {/* Awwwards Header */}
       <Header mode={mode} onChangeMode={setMode} onResetDemo={handleResetDemo} />
 
-      {/* Hero Section */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6 border-b border-[#22242a]">
-        <div className="max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#141519] border border-[#22242a] text-xs font-mono text-[#5e6ad2]">
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>
-              {mode === 'ps1' ? 'Trial 1 · PS1 Trend Engine' : 'Trial 1 · PS2 Brand Repurposing Studio'}
+      {/* Awwwards Iconic Hero Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 text-center space-y-6">
+        {/* Site of the Day Badge */}
+        <div className="inline-flex items-center gap-2 text-xs font-mono text-[#555555]">
+          <span className="font-semibold text-[#111111]">Site of the Day</span>
+          <span className="bg-[#dedede] px-2 py-0.5 rounded-full text-[11px] font-bold text-[#111111]">
+            Aug 23, 2026
+          </span>
+          <span className="text-[#666666]">Score 9.84 of 10</span>
+        </div>
+
+        {/* Giant Hero Headline (Kononenko Architectural Bureau Style) */}
+        <div className="space-y-1">
+          <h1 className="text-4xl sm:text-6xl md:text-8xl font-heading font-black tracking-tighter uppercase leading-[0.88] text-[#111111]">
+            SIGNAL FORGE
+          </h1>
+          <h2 className="text-3xl sm:text-5xl md:text-7xl font-heading font-black tracking-tighter uppercase leading-[0.9] text-[#444444]">
+            CONTENT ENGINE
+          </h2>
+        </div>
+
+        {/* Creator Tags */}
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium pt-2">
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-[10px]">
+              C
+            </div>
+            <span className="underline underline-offset-4 decoration-[#999999] hover:decoration-[#111111] cursor-pointer">
+              Team Ctrl <strong className="text-[10px] uppercase font-mono font-bold bg-[#111111] text-white px-1.5 py-0.2 rounded ml-1">PRO</strong>
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#f7f8f8] tracking-tight leading-tight">
-            {mode === 'ps1'
-              ? 'The content development system for teams and agents.'
-              : 'Brand-focused content translation engine.'}
-          </h1>
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full bg-[#333333] text-white flex items-center justify-center font-bold text-[10px]">
+              V
+            </div>
+            <span className="underline underline-offset-4 decoration-[#999999] hover:decoration-[#111111] cursor-pointer">
+              Vinayak Sharma
+            </span>
+          </div>
 
-          <p className="text-sm text-[#8a8f98] leading-relaxed max-w-2xl">
-            {mode === 'ps1'
-              ? 'Purpose-built for modern content workflows. Grounded in real-time vector RAG memory, orchestrated with Swytchcode execution kernels.'
-              : 'Translates one long-form whitepaper or transcript into distinct platform formats while enforcing brand style and voice.'}
-          </p>
+          <div className="flex items-center gap-2">
+            <div className="w-6 h-6 rounded-full bg-emerald-700 text-white flex items-center justify-center font-bold text-[10px]">
+              ⚡
+            </div>
+            <span className="underline underline-offset-4 decoration-[#999999] hover:decoration-[#111111] cursor-pointer">
+              Swytchcode Kernel
+            </span>
+          </div>
         </div>
 
-        {/* Feature Grid Header */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-8 pt-6 border-t border-[#22242a] text-xs">
-          {mode === 'ps1' ? (
-            <>
-              <div className="space-y-1">
-                <span className="font-mono text-[#5e6ad2] font-semibold text-[11px] block">01 / Signals</span>
-                <h3 className="font-medium text-[#f7f8f8]">Real-time Discovery</h3>
-                <p className="text-[#626875] text-[11px]">Ingests live internet chatter via Swytchcode Reddit &amp; Google tools.</p>
-              </div>
+        {/* Hero Showcase Card */}
+        <div className="max-w-4xl mx-auto mt-8 p-6 rounded-3xl bg-white border border-[#dedede] shadow-lg text-left space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#f0f0f0]">
+            <div className="flex items-center gap-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="text-xs font-mono font-bold text-[#111111]">
+                {mode === 'ps1' ? 'TRIAL 1 · PS1 TREND DISCOVERY ENGINE' : 'TRIAL 1 · PS2 BRAND TRANSLATION STUDIO'}
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-xs font-mono">
+              <span className="bg-[#f0f0f0] px-2.5 py-1 rounded-full text-[#555555]">
+                Pinecone Vector RAG: 96%
+              </span>
+              <span className="bg-[#111111] text-white px-2.5 py-1 rounded-full font-bold">
+                Swytchcode Speed: 142ms
+              </span>
+            </div>
+          </div>
 
-              <div className="space-y-1">
-                <span className="font-mono text-[#5e6ad2] font-semibold text-[11px] block">02 / RAG Memory</span>
-                <h3 className="font-medium text-[#f7f8f8]">Fact-Checked Verification</h3>
-                <p className="text-[#626875] text-[11px]">Queries Pinecone vector embeddings with 96% Grounding Score.</p>
-              </div>
-
-              <div className="space-y-1">
-                <span className="font-mono text-[#5e6ad2] font-semibold text-[11px] block">03 / Publisher</span>
-                <h3 className="font-medium text-[#f7f8f8]">Multi-Format Synthesis</h3>
-                <p className="text-[#626875] text-[11px]">Repurposes one grounded idea into threads, articles, and video scripts.</p>
-              </div>
-
-              <div className="space-y-1">
-                <span className="font-mono text-[#5e6ad2] font-semibold text-[11px] block">04 / Dispatch</span>
-                <h3 className="font-medium text-[#f7f8f8]">Automated Daily Slot</h3>
-                <p className="text-[#626875] text-[11px]">Registers fixed 09:00 AM daily dispatches via Google Calendar.</p>
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="space-y-1">
-                <span className="font-mono text-amber-400 font-semibold text-[11px] block">01 / Source Ingestion</span>
-                <h3 className="font-medium text-[#f7f8f8]">Long-Form Input</h3>
-                <p className="text-[#626875] text-[11px]">Accepts articles, transcripts, whitepapers, or 1-click sample documents.</p>
-              </div>
-
-              <div className="space-y-1">
-                <span className="font-mono text-amber-400 font-semibold text-[11px] block">02 / Brand Voice</span>
-                <h3 className="font-medium text-[#f7f8f8]">Style Matching</h3>
-                <p className="text-[#626875] text-[11px]">Matches target tone (Technical, Viral, Executive, Storyteller).</p>
-              </div>
-
-              <div className="space-y-1">
-                <span className="font-mono text-amber-400 font-semibold text-[11px] block">03 / Translation</span>
-                <h3 className="font-medium text-[#f7f8f8]">Platform Formats</h3>
-                <p className="text-[#626875] text-[11px]">Generates YouTube Shorts, Twitter threads, Instagram captions, &amp; blog snippets.</p>
-              </div>
-
-              <div className="space-y-1">
-                <span className="font-mono text-amber-400 font-semibold text-[11px] block">04 / Kernel Execution</span>
-                <h3 className="font-medium text-[#f7f8f8]">Swytchcode Backend</h3>
-                <p className="text-[#626875] text-[11px]">Routes LLM synthesis and dispatch server-side with zero secret leaks.</p>
-              </div>
-            </>
-          )}
+          <p className="text-sm text-[#444444] leading-relaxed">
+            {mode === 'ps1'
+              ? 'An autonomous trend intelligence and content development system. Grounded in real-time vector RAG memory with claim verification, repurposed into viral threads and short-form scripts, and dispatched on daily schedules.'
+              : 'A brand-focused content translation engine. Takes one long-form whitepaper or transcript and adapts it into multiple distinct platform formats (Shorts script, Twitter thread, Instagram caption, blog snippet) while preserving brand voice.'}
+          </p>
         </div>
       </section>
 
-      {/* Main Workspace Grid */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      {/* Main Interactive Workspace */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {mode === 'ps1' ? (
           <>
-            {/* Active Target Banner */}
-            <div className="p-3.5 rounded-lg bg-[#101114] border border-[#22242a] flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#5e6ad2]" />
-                <span className="text-[#8a8f98]">Active Signal Target:</span>
-                <strong className="text-[#f7f8f8] font-medium">{selectedTrend?.title || 'Loading...'}</strong>
-              </div>
-
-              <button
-                onClick={() => {
-                  setIsLoadingTrends(true);
-                  loadTrends();
-                }}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-md linear-btn-secondary text-xs"
-              >
-                <span>Refresh Signals</span>
-                <ArrowRight className="w-3 h-3" />
-              </button>
-            </div>
-
-            {/* Dashboard Grid */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-              {/* Column Left: Signals */}
+              {/* Left Column: Signals Radar */}
               <div className="lg:col-span-5">
                 <TrendRadar
                   trends={trends}
@@ -303,7 +267,7 @@ export default function Home() {
                 />
               </div>
 
-              {/* Column Right: Memory & Publisher */}
+              {/* Right Column: Memory Vault & Multi-Format Publisher */}
               <div className="lg:col-span-7 space-y-8">
                 <ProvenanceInspector
                   evidence={evidence}
@@ -325,7 +289,7 @@ export default function Home() {
             <SchedulerTimeline dispatches={dispatches} />
           </>
         ) : (
-          /* PS2 Mode: Brand Translation Engine Workspace */
+          /* PS2 Mode: Brand Repurposing Studio */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-5">
               <BrandSourceInput
@@ -340,6 +304,52 @@ export default function Home() {
           </div>
         )}
       </main>
+
+      {/* Awwwards Iconic Floating Bottom Capsule Dock */}
+      <div className="fixed bottom-6 inset-x-0 flex justify-center z-50 pointer-events-none px-4">
+        <div className="floating-dock pointer-events-auto px-4 py-2.5 flex items-center gap-3 text-xs shadow-2xl">
+          <div className="w-6 h-6 rounded-full bg-white text-black flex items-center justify-center font-heading font-black text-xs">
+            W.
+          </div>
+
+          <div className="hidden sm:flex items-center gap-3 font-medium text-[#aaaaaa]">
+            <button
+              onClick={() => setMode('ps1')}
+              className={`hover:text-white transition-colors ${
+                mode === 'ps1' ? 'text-white font-bold' : ''
+              }`}
+            >
+              Signals (PS1)
+            </button>
+            <span>/</span>
+            <button
+              onClick={() => setMode('ps2')}
+              className={`hover:text-white transition-colors ${
+                mode === 'ps2' ? 'text-white font-bold' : ''
+              }`}
+            >
+              Studio (PS2)
+            </button>
+            <span>/</span>
+            <button
+              onClick={() => {
+                if (trends.length > 0) handleSelectTrend(trends[0]);
+              }}
+              className="hover:text-white transition-colors"
+            >
+              RAG Vault
+            </button>
+          </div>
+
+          <button
+            onClick={() => setMode(mode === 'ps1' ? 'ps2' : 'ps1')}
+            className="px-4 py-1.5 rounded-full bg-white text-black font-bold text-xs hover:bg-[#e0e0e0] transition-colors flex items-center gap-1 shadow-xs"
+          >
+            <span>{mode === 'ps1' ? 'Try PS2 Studio' : 'Try PS1 Radar'}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

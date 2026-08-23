@@ -1,80 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@700;800&display=swap');
 @import "tailwindcss";
 
 @layer base {
   body {
-    background-color: #08090a;
-    color: #8a8f98;
-    font-family: Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    letter-spacing: -0.011em;
+    background-color: #ebebeb;
+    color: #222222;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.015em;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-heading {
+    font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+    letter-spacing: -0.04em;
   }
 }
 
-/* Linear Hairline Card Styling */
-.linear-card {
-  background-color: #0e0f12;
-  border: 1px solid #22242a;
-  border-radius: 12px;
-  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+/* Awwwards Editorial Aesthetic Utilities */
+.awwwards-canvas {
+  background-color: #ebebeb;
 }
 
-.linear-card-hover:hover {
-  border-color: #363a45;
-  background-color: #121318;
-}
-
-.linear-active-card {
-  background-color: #14151a;
-  border-color: #5e6ad2;
-  box-shadow: 0 0 20px rgba(94, 106, 210, 0.15);
-}
-
-/* Linear Typography Helpers */
-.linear-accent {
-  color: #5e6ad2;
-}
-
-
-.linear-btn-primary {
-  background-color: #f7f8f8;
-  color: #08090a;
-  font-weight: 500;
-  border-radius: 8px;
-  transition: all 0.15s ease;
-}
-
-.linear-btn-primary:hover {
+.awwwards-surface {
   background-color: #ffffff;
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  border: 1px solid #dedede;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 24px rgba(0, 0, 0, 0.03);
 }
 
-.linear-btn-secondary {
-  background-color: #141519;
-  color: #f7f8f8;
-  border: 1px solid #262830;
-  border-radius: 8px;
-  transition: all 0.15s ease;
+.awwwards-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e2e2;
+  border-radius: 16px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.linear-btn-secondary:hover {
-  background-color: #1c1d24;
-  border-color: #383b47;
+.awwwards-card:hover {
+  border-color: #c4c4c4;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
 }
 
-/* Custom Linear Scrollbar */
+.awwwards-active-card {
+  background-color: #ffffff;
+  border: 2px solid #111111;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+}
+
+/* Dark Editorial Contrast Card */
+.awwwards-dark-card {
+  background-color: #161616;
+  color: #f0f0f0;
+  border: 1px solid #282828;
+  border-radius: 16px;
+}
+
+/* Bottom Floating Capsule Dock */
+.floating-dock {
+  background-color: #181818;
+  color: #ffffff;
+  border: 1px solid #333333;
+  border-radius: 9999px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(16px);
+}
+
+/* Custom Minimalist Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #08090a;
+  background: #ebebeb;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #22242a;
+  background: #c8c8c8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #363a45;
+  background: #a0a0a0;
 }
