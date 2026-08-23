@@ -29,9 +29,10 @@
 }
 
 /* Linear Typography Helpers */
-.linear-[#5e6ad2] {
+.linear-accent {
   color: #5e6ad2;
 }
+
 
 .linear-btn-primary {
   background-color: #f7f8f8;
