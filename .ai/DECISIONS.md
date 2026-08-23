@@ -19,3 +19,14 @@ Reason: Allows flexible collaboration between in-IDE AI coding and CLI-based cod
 Alternatives considered: Single agent workflow; informal unversioned memory.
 Human decision-maker: Team Lead / Vishrut Kathwal
 Consequences: Both agents are bound by the Memory Operating Rule—reading context before work and updating state/session logs after work.
+
+## Decision: Swytchcode-First Strategy for API & Tool Integrations
+
+Date: 2026-08-23
+Status: Approved
+Decision: Adopt Swytchcode as a CORE technology and primary API execution layer across Vibe Wright prototypes. All external service calls (payments, auth, notifications, storage, external APIs) must route server-side through Swytchcode (`lib/swytchcode/client.ts` & `@swytchcode/runtime`) rather than ad-hoc direct `fetch()` calls whenever an appropriate Swytchcode tool integration exists.
+Reason: Ensures production-grade reliability, unified error handling, timeout protection, zero browser credential exposure, and strong competition evaluation compliance.
+Alternatives considered: Ad-hoc direct REST API fetch calls; manual SDK wrappers per service.
+Human decision-maker: Team Lead / Vishrut Kathwal
+Consequences: All problem-statement integrations will be discovered via `npx swytchcode search` and registered in `tooling.json`. Credentials remain strictly in `.env.local` or Swytchcode CLI auth. A server-side `lib/swytchcode/` client abstraction provides typed calls and demo fallback mocking.
+

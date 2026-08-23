@@ -20,14 +20,18 @@
 2. **Reliability & Simplicity:** Avoid over-engineering. Keep dependencies lean and solutions focused.
 3. **Exceptional UX & Visual Polish:** Ensure interfaces feel modern, responsive, and intuitive.
 4. **Explainability & Ownership:** The team must thoroughly understand every line of code and architectural decision for evaluation and pitching.
+5. **Swytchcode-First API Strategy:** Swytchcode is a core competition technology and API/tool integrations should follow a Swytchcode-first strategy when an appropriate integration exists.
+
 
 ## Technology Stack
 * **Framework:** Next.js (App Router, React Server Components & Client Components)
 * **Frontend:** React 19, TypeScript 5
 * **Styling:** Tailwind CSS v4, Lucide React (icons), shadcn/ui (as needed for modular accessible components)
 * **Backend / API:** Next.js Route Handlers (`app/api/...`)
+* **API / Tool Execution Layer:** Swytchcode CLI (`swytchcode` v2.20.15) & `@swytchcode/runtime` (v1.1.6)
 * **Database / Persistence (if required by problem statement):** Supabase / PostgreSQL
 * **Deployment Target:** Vercel
+
 
 ### Prohibited / Avoided Over-Engineering
 Unless explicitly required by the problem statement:
