@@ -1,16 +1,18 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { RepurposedOutputPackage } from '@/lib/types/brand-repurposer';
 import {
   Sparkles,
   Video,
-  Share2,
   Camera,
   FileText,
   Copy,
   Check,
   ShieldCheck,
+  ExternalLink,
+  X,
+  Clock,
 } from 'lucide-react';
 
 interface RepurposedStudioOutputProps {
@@ -19,7 +21,19 @@ interface RepurposedStudioOutputProps {
 
 export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
   const [activeTab, setActiveTab] = useState<'shorts' | 'twitter' | 'instagram' | 'blog'>('shorts');
-  const [copied, setCopied] = useState(false);
+  const [copiedTab, setCopiedTab] = useState<string | null>(null);
+  const [copyError, setCopyError] = useState<string | null>(null);
+  const [showBlogModal, setShowBlogModal] = useState(false);
+
+  const copyTimerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
 
   if (!pkg) {
     return (
@@ -35,10 +49,27 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
     );
   }
 
-  const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const handleCopy = async (tabName: string, text: string) => {
+    setCopyError(null);
+    try {
+      if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+      }
+      setCopiedTab(tabName);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = setTimeout(() => setCopiedTab(null), 2000);
+    } catch (err) {
+      console.error('Failed to copy to clipboard:', err);
+      setCopyError('Clipboard access denied');
+      setTimeout(() => setCopyError(null), 3000);
+    }
   };
 
   return (
@@ -79,7 +110,7 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
           }`}
         >
           <Video className="w-4 h-4 text-amber-500" />
-          <span className="hidden sm:inline">Shorts / Reels Script</span>
+          <span>Shorts / Reels</span>
         </button>
 
         <button
@@ -90,8 +121,10 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
               : 'opacity-70 hover:opacity-100'
           }`}
         >
-          <Share2 className="w-4 h-4" />
-          <span className="hidden sm:inline">X / Twitter</span>
+          <span className="w-4 h-4 rounded-full bg-[#111111] dark:bg-white text-white dark:text-black flex items-center justify-center font-bold text-[10px]">
+            𝕏
+          </span>
+          <span>X / Twitter</span>
         </button>
 
         <button
@@ -103,7 +136,7 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
           }`}
         >
           <Camera className="w-4 h-4 text-pink-500" />
-          <span className="hidden sm:inline">Instagram</span>
+          <span>Instagram</span>
         </button>
 
         <button
@@ -115,7 +148,7 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
           }`}
         >
           <FileText className="w-4 h-4 text-purple-500" />
-          <span className="hidden sm:inline">Blog Snippet</span>
+          <span>Blog Brief</span>
         </button>
       </div>
 
@@ -153,11 +186,20 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
                 X / Twitter Thread ({pkg.outputs.twitterThread.length} Tweets):
               </span>
               <button
-                onClick={() => handleCopy(pkg.outputs.twitterThread.join('\n\n'))}
+                onClick={() => handleCopy('twitter', pkg.outputs.twitterThread.join('\n\n'))}
                 className="flex items-center gap-1.5 text-xs subtle-inset px-3.5 py-1.5 rounded-full font-semibold hover:opacity-80 transition-opacity"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy Thread'}</span>
+                {copiedTab === 'twitter' ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{copyError || 'Copy Thread'}</span>
+                  </>
+                )}
               </button>
             </div>
             {pkg.outputs.twitterThread.map((tweet, idx) => (
@@ -177,11 +219,20 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
                 Instagram Caption &amp; Visual Card Prompt:
               </span>
               <button
-                onClick={() => handleCopy(pkg.outputs.instagramCaption.captionText)}
+                onClick={() => handleCopy('instagram', pkg.outputs.instagramCaption.captionText)}
                 className="flex items-center gap-1.5 text-xs subtle-inset px-3.5 py-1.5 rounded-full font-semibold hover:opacity-80 transition-opacity"
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'Copied' : 'Copy Caption'}</span>
+                {copiedTab === 'instagram' ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{copyError || 'Copy Caption'}</span>
+                  </>
+                )}
               </button>
             </div>
 
@@ -203,18 +254,74 @@ export function RepurposedStudioOutput({ pkg }: RepurposedStudioOutputProps) {
           </div>
         )}
 
-        {/* Blog Snippet */}
+        {/* Blog Snippet with Published Article Page Preview Modal */}
         {activeTab === 'blog' && (
           <div className="space-y-4">
-            <span className="text-xs font-mono uppercase tracking-wider text-purple-500 font-bold block pb-1 border-b border-[#f0f1f5] dark:border-[#1f2127]">
-              Technical Briefing:
-            </span>
+            <div className="flex justify-between items-center pb-2 border-b border-[#f0f1f5] dark:border-[#1f2127]">
+              <span className="text-xs font-mono uppercase tracking-wider text-purple-500 font-bold">
+                Technical Briefing:
+              </span>
+              <button
+                onClick={() => setShowBlogModal(true)}
+                className="flex items-center gap-1.5 text-xs bg-purple-50 dark:bg-purple-950/50 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 px-3.5 py-1.5 rounded-full font-bold hover:opacity-80 transition-opacity"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Preview Published Article Page</span>
+              </button>
+            </div>
             <div className="p-5 rounded-2xl subtle-inset whitespace-pre-wrap leading-relaxed text-sm">
               {pkg.outputs.blogSnippet}
             </div>
           </div>
         )}
       </div>
+
+      {/* Published Blog Article Page Modal */}
+      {showBlogModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white dark:bg-[#121316] text-[#111111] dark:text-[#ededf0] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-8 border border-[#d8dae0] dark:border-[#282a32] shadow-2xl space-y-6 relative">
+            <button
+              onClick={() => setShowBlogModal(false)}
+              className="absolute top-6 right-6 p-2 rounded-full subtle-inset hover:opacity-70 transition-opacity"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            {/* Article Header */}
+            <div className="space-y-3 pb-6 border-b border-[#e2e4ea] dark:border-[#22242a]">
+              <div className="flex items-center gap-3 text-xs font-mono text-[#777777]">
+                <span className="bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 px-3 py-1 rounded-full font-bold border border-purple-200 dark:border-purple-800">
+                  Brand Blog Publication
+                </span>
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3.5 h-3.5" /> 3 min read
+                </span>
+                <span>•</span>
+                <span>Persona: {pkg.brandVoiceLabel}</span>
+              </div>
+
+              <h1 className="text-2xl sm:text-3xl font-heading font-black tracking-tight leading-tight">
+                {pkg.sourceTitle}
+              </h1>
+            </div>
+
+            {/* Article Body */}
+            <div className="prose dark:prose-invert max-w-none text-sm sm:text-base leading-relaxed space-y-4 font-normal opacity-90">
+              <p className="font-medium text-base bg-[#f7f8fa] dark:bg-[#181a1f] p-5 rounded-2xl border border-[#e8ebf2] dark:border-[#23252d]">
+                {pkg.outputs.blogSnippet}
+              </p>
+            </div>
+
+            {/* Close CTA */}
+            <button
+              onClick={() => setShowBlogModal(false)}
+              className="w-full py-3.5 rounded-2xl bg-[#141416] dark:bg-white text-white dark:text-black font-bold text-xs hover:opacity-90 transition-opacity"
+            >
+              Close Article Preview
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

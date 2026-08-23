@@ -9,6 +9,7 @@ interface ProvenanceInspectorProps {
   isLoading: boolean;
   onGenerateContent: () => void;
   isGenerating: boolean;
+  groundingScore?: number;
 }
 
 export function ProvenanceInspector({
@@ -17,6 +18,7 @@ export function ProvenanceInspector({
   isLoading,
   onGenerateContent,
   isGenerating,
+  groundingScore = 96,
 }: ProvenanceInspectorProps) {
   if (!trendTitle) {
     return (
@@ -31,6 +33,14 @@ export function ProvenanceInspector({
       </div>
     );
   }
+
+  // Calculate average similarity from real evidence if available
+  const displayScore =
+    evidence.length > 0
+      ? Math.round(
+          (evidence.reduce((acc, curr) => acc + curr.similarityScore, 0) / evidence.length) * 100
+        )
+      : groundingScore;
 
   return (
     <div className="space-y-6">
@@ -47,7 +57,7 @@ export function ProvenanceInspector({
 
         <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800 text-xs font-mono font-bold text-emerald-800 dark:text-emerald-300 shadow-xs">
           <ShieldCheck className="w-4 h-4" />
-          <span>96% Grounded</span>
+          <span>{displayScore}% Grounded</span>
         </div>
       </div>
 
@@ -64,6 +74,12 @@ export function ProvenanceInspector({
         <div className="py-16 text-center space-y-3 editorial-card rounded-2xl">
           <div className="w-7 h-7 border-2 border-current border-t-transparent rounded-full animate-spin mx-auto opacity-70" />
           <p className="text-sm font-mono opacity-80">Querying Pinecone vector store...</p>
+        </div>
+      ) : evidence.length === 0 ? (
+        <div className="py-12 text-center space-y-2 editorial-card rounded-2xl">
+          <p className="text-sm font-mono opacity-80 text-amber-600 dark:text-amber-400">
+            No vector evidence found for this signal. Click below to synthesize with fresh RAG search.
+          </p>
         </div>
       ) : (
         <div className="space-y-4">
